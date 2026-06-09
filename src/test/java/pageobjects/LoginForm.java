@@ -1,8 +1,7 @@
 package pageobjects;
 
-import aquality.selenium.elements.interfaces.ICheckBox;
-import aquality.selenium.elements.interfaces.ILink;
-import aquality.selenium.elements.interfaces.ITextBox;
+import aquality.selenium.browser.AqualityServices;
+import aquality.selenium.elements.interfaces.*;
 import aquality.selenium.forms.Form;
 import org.openqa.selenium.By;
 import pageelements.CustomDropDown;
@@ -17,7 +16,11 @@ public class LoginForm extends Form {
     private ICheckBox terms = getElementFactory().getCheckBox(By.className("checkbox__box"), "terms");
     private CustomDropDown dropDown = new CustomDropDown(By.className("dropdown--gray"), "dropdown");
     private ILink next = getElementFactory().getLink(By.xpath("//a[text()='Next']"), "Next");
-
+    private IButton help = getElementFactory().getButton(By.xpath("//button[contains(@class,'help-form__send-to-bottom-button')]"),
+            "helpButton");
+    private ILabel helpForm = getElementFactory().getLabel(By.xpath("//*[@class='help-form' or @class='help-form is-hidden']"),
+            "helpForm");
+    private final int hiddenHeight = 10;
 
     public LoginForm() {
         super(By.className("login-form__section"), "Login");
@@ -45,5 +48,13 @@ public class LoginForm extends Form {
 
     public void clickNext() {
         next.clickAndWait();
+    }
+
+    public void hideHelp() {
+        help.click();
+        AqualityServices.getConditionalWait().waitFor(() -> {
+            int currentHeight = helpForm.getElement().getRect().getHeight();
+            return currentHeight == hiddenHeight;
+        });
     }
 }
