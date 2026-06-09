@@ -3,6 +3,12 @@
     "password": "ABDCD1234abcde",
     "domain": "mail",
     "email": "ABCDemil",
-    "dot": ".org"
+    "dot": ".org",
+    "interests": [
+      "ponies",
+      "polo",
+      "dough"
+    ],
+    "image": "C:\\Users\\emilz\\Documents\\e.zakirov\\image.jpg"
   }
 }

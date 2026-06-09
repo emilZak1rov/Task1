@@ -1,41 +1,49 @@
 package pageobjects;
 
 import aquality.selenium.elements.interfaces.ICheckBox;
+import aquality.selenium.elements.interfaces.ILink;
 import aquality.selenium.elements.interfaces.ITextBox;
 import aquality.selenium.forms.Form;
 import org.openqa.selenium.By;
+import pageelements.CustomDropDown;
 
 public class LoginForm extends Form {
-    ITextBox password = getElementFactory().getTextBox(By.xpath("//input[contains(@placeholder,'Password')]"),
+    private ITextBox password = getElementFactory().getTextBox(By.xpath("//input[contains(@placeholder,'Password')]"),
             "passwordBox");
-    ITextBox email = getElementFactory().getTextBox(By.xpath("//input[contains(@placeholder,'email')]"),
+    private ITextBox email = getElementFactory().getTextBox(By.xpath("//input[contains(@placeholder,'email')]"),
             "emailBox");
-    ITextBox domain = getElementFactory().getTextBox(By.xpath("//input[contains(@placeholder,'Domain')]"),
+    private ITextBox domain = getElementFactory().getTextBox(By.xpath("//input[contains(@placeholder,'Domain')]"),
             "emailBox");
-    ICheckBox terms = getElementFactory().getCheckBox(By.className("checkbox__box"), "terms");
+    private ICheckBox terms = getElementFactory().getCheckBox(By.className("checkbox__box"), "terms");
+    private CustomDropDown dropDown = new CustomDropDown(By.className("dropdown--gray"), "dropdown");
+    private ILink next = getElementFactory().getLink(By.xpath("//a[text()='Next']"), "Next");
 
 
     public LoginForm() {
         super(By.className("login-form__section"), "Login");
     }
 
-    public void InputPassword(String password) {
+    public void inputPassword(String password) {
         this.password.clearAndType(password);
     }
 
-    public void InputEmail(String email) {
+    public void inputEmail(String email) {
         this.email.clearAndType(email);
     }
 
-    public void InputDomain(String domain) {
+    public void inputDomain(String domain) {
         this.domain.clearAndType(domain);
     }
 
-    public void SelectDot(String dot) {
-
+    public void selectDot(String dot) {
+        dropDown.clickByValue(dot);
     }
 
-    public void AcceptTerms() {
+    public void acceptTerms() {
         terms.click();
+    }
+
+    public void clickNext() {
+        next.clickAndWait();
     }
 }
