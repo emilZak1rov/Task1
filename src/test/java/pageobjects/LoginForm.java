@@ -6,6 +6,7 @@ import aquality.selenium.forms.Form;
 import org.openqa.selenium.By;
 import pageelements.CustomDropDown;
 
+import java.time.LocalTime;
 import java.util.Arrays;
 
 public class LoginForm extends Form {
@@ -25,6 +26,7 @@ public class LoginForm extends Form {
     private final int hiddenHeight = 10;
     private ILabel cookies = getElementFactory().getLabel(By.className("cookies"), "cookies");
     private IButton yesCookies = getElementFactory().getButton(By.xpath("//*[contains(@class,'button--transparent')]"), "yesCookies");
+    private ILabel timer = getElementFactory().getLabel(By.xpath("//*[contains(@class,'timer--white')]"), "timer");
 
 
     public LoginForm() {
@@ -74,5 +76,9 @@ public class LoginForm extends Form {
 
     public boolean isCookiesFormOpen() {
         return cookies.state().isDisplayed();
+    }
+
+    public LocalTime getTime() {
+        return LocalTime.parse(timer.getText());
     }
 }

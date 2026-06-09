@@ -10,5 +10,8 @@
       "dough"
     ],
     "image": "C:\\Users\\emilz\\Documents\\e.zakirov\\image.jpg"
+  },
+  "test4": {
+    "expectedTime": "00:00"
   }
 }
