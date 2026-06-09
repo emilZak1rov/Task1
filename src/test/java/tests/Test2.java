@@ -26,6 +26,7 @@ public class Test2 extends BaseTest {
         LogUtils.logInfo("Открылась карточка \"1\".");
         LogUtils.logInfo("3. Скрыть форму помощи.");
         loginForm.hideHelp();
+        Assert.assertTrue(!loginForm.isHelpFormOpen());
         LogUtils.logInfo("Форма помощи скрыта.");
     }
 }
