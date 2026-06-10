@@ -12,4 +12,8 @@ public class LogUtils {
     public static void logInfo(String str) {
         logger.info(str);
     }
+
+    public static void logError(String str) {
+        logger.error(str);
+    }
 }

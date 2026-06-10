@@ -7,11 +7,9 @@ import org.openqa.selenium.By;
 
 public class CustomDropDown {
     private IElement dropdown;
-    private String name;
 
     public CustomDropDown(By locator, String name) {
         this.dropdown = AqualityServices.getElementFactory().getLabel(locator, name);
-        this.name = name;
     }
 
     public void clickByValue(String value) {
