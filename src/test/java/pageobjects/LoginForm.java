@@ -4,29 +4,29 @@ import aquality.selenium.browser.AqualityServices;
 import aquality.selenium.elements.interfaces.*;
 import aquality.selenium.forms.Form;
 import org.openqa.selenium.By;
-import pageelements.CustomDropDown;
+import pageelements.DropDownForDiv;
 
 import java.time.LocalTime;
 import java.util.Arrays;
 
 public class LoginForm extends Form {
-    private ITextBox password = getElementFactory().getTextBox(By.xpath("//input[contains(@placeholder,'Password')]"),
+    private final ITextBox password = getElementFactory().getTextBox(By.xpath("//input[contains(@placeholder,'Password')]"),
             "passwordBox");
-    private ITextBox email = getElementFactory().getTextBox(By.xpath("//input[contains(@placeholder,'email')]"),
+    private final ITextBox email = getElementFactory().getTextBox(By.xpath("//input[contains(@placeholder,'email')]"),
             "emailBox");
-    private ITextBox domain = getElementFactory().getTextBox(By.xpath("//input[contains(@placeholder,'Domain')]"),
+    private final ITextBox domain = getElementFactory().getTextBox(By.xpath("//input[contains(@placeholder,'Domain')]"),
             "emailBox");
-    private ICheckBox terms = getElementFactory().getCheckBox(By.className("checkbox__box"), "terms");
-    private CustomDropDown dropDown = new CustomDropDown(By.className("dropdown--gray"), "dropdown");
-    private ILink next = getElementFactory().getLink(By.xpath("//a[text()='Next']"), "Next");
-    private IButton help = getElementFactory().getButton(By.xpath("//button[contains(@class,'help-form__send-to-bottom-button')]"),
+    private final ICheckBox terms = getElementFactory().getCheckBox(By.className("checkbox__box"), "terms");
+    private final DropDownForDiv dropDown = new DropDownForDiv(By.className("dropdown--gray"), "dropdown");
+    private final ILink next = getElementFactory().getLink(By.xpath("//a[text()='Next']"), "Next");
+    private final IButton help = getElementFactory().getButton(By.xpath("//button[contains(@class,'help-form__send-to-bottom-button')]"),
             "helpButton");
-    private ILabel helpForm = getElementFactory().getLabel(By.xpath("//*[@class='help-form' or @class='help-form is-hidden']"),
+    private final ILabel helpForm = getElementFactory().getLabel(By.xpath("//*[@class='help-form' or @class='help-form is-hidden']"),
             "helpForm");
     private final int hiddenHeight = 10;
-    private ILabel cookies = getElementFactory().getLabel(By.className("cookies"), "cookies");
-    private IButton yesCookies = getElementFactory().getButton(By.xpath("//*[contains(@class,'button--transparent')]"), "yesCookies");
-    private ILabel timer = getElementFactory().getLabel(By.xpath("//*[contains(@class,'timer--white')]"), "timer");
+    private final ILabel cookies = getElementFactory().getLabel(By.className("cookies"), "cookies");
+    private final IButton yesCookies = getElementFactory().getButton(By.xpath("//*[contains(@class,'button--transparent')]"), "yesCookies");
+    private final ILabel timer = getElementFactory().getLabel(By.xpath("//*[contains(@class,'timer--white')]"), "timer");
 
 
     public LoginForm() {

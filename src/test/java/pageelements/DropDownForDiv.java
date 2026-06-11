@@ -5,20 +5,27 @@ import aquality.selenium.elements.ElementType;
 import aquality.selenium.elements.interfaces.IElement;
 import org.openqa.selenium.By;
 
-public class CustomDropDown {
-    private IElement dropdown;
+public class DropDownForDiv {
+    private final IElement dropdown;
 
-    public CustomDropDown(By locator, String name) {
+    public DropDownForDiv(By locator, String name) {
         this.dropdown = AqualityServices.getElementFactory().getLabel(locator, name);
     }
 
-    public void clickByValue(String value) {
+    public void click() {
         dropdown.click();
+    }
+
+    private IElement getOption(String value) {
         By optionLocator = By.xpath(String.format(
                 ".//*[text()='%s']",
                 value
         ));
-        IElement option = dropdown.findChildElement(optionLocator, ElementType.LABEL);
-        option.click();
+        return dropdown.findChildElement(optionLocator, ElementType.LABEL);
+    }
+
+    public void clickByValue(String value) {
+        click();
+        getOption(value).click();
     }
 }

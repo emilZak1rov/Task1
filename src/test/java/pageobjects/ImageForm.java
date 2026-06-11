@@ -13,13 +13,13 @@ import java.awt.event.KeyEvent;
 import java.util.List;
 
 public class ImageForm extends Form {
-    private ILabel unSelectAll = getElementFactory().getLabel(By.xpath("//label[@for='interest_unselectall']"),
+    private final ILabel unSelectAll = getElementFactory().getLabel(By.xpath("//label[@for='interest_unselectall']"),
             "unSelectAll");
     private final String format = "interest_";
-    private ILink upload = getElementFactory().getLink(By.className("avatar-and-interests__upload-button"),
+    private final ILink upload = getElementFactory().getLink(By.className("avatar-and-interests__upload-button"),
             "upload");
-    private IButton next = getElementFactory().getButton(By.xpath("//button[text()='Next']"), "next");
-    private ILabel image = getElementFactory().getLabel(By.className("avatar-and-interests__avatar-image"), "image");
+    private final IButton next = getElementFactory().getButton(By.xpath("//button[text()='Next']"), "next");
+    private final ILabel image = getElementFactory().getLabel(By.className("avatar-and-interests__avatar-image"), "image");
 
     public ImageForm() {
         super(By.className("avatar-and-interests-page"), "ImageForm");
