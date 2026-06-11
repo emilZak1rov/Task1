@@ -17,15 +17,15 @@ public class TimerTest extends BaseTest {
         LocalTime expectedTime = LocalTime.parse(ResourceProvider.getData().timerTestModel.expectedTime);
 
         LogUtils.logInfo("1. Перейти на домашнюю страницу.");
-        Assert.assertTrue(mainPage.state().isDisplayed());
+        Assert.assertTrue(mainPage.state().isDisplayed(), "Домашняя страница не открылась");
         LogUtils.logInfo("Открылась домашняя страница.");
 
         LogUtils.logInfo("2. Кликнуть по ссылке (в тексте \"Please click HERE to GO to the next page\") для перехода на следующую страницу.");
         mainPage.goNext();
-        Assert.assertTrue(loginPage.state().isDisplayed());
+        Assert.assertTrue(loginPage.state().isDisplayed(), "Страница логина не открылась");
         LogUtils.logInfo("Открылась карточка \"1\".");
 
-        Assert.assertEquals(LocalTime.parse(loginPage.getTime()), expectedTime);
+        Assert.assertEquals(LocalTime.parse(loginPage.getTime()), expectedTime, "Таймер не начал свою работу с указанного времени");
         LogUtils.logInfo("Таймер начинает свою работу с " + expectedTime);
     }
 }

@@ -13,17 +13,17 @@ public class CookiesTest extends BaseTest {
         LoginPage loginPage = new LoginPage();
 
         LogUtils.logInfo("1. Перейти на домашнюю страницу.");
-        Assert.assertTrue(mainPage.state().isDisplayed());
+        Assert.assertTrue(mainPage.state().isDisplayed(), "Домашняя страница не открылась");
         LogUtils.logInfo("Открылась домашняя страница.");
 
         LogUtils.logInfo("2. Кликнуть по ссылке (в тексте \"Please click HERE to GO to the next page\") для перехода на следующую страницу.");
         mainPage.goNext();
-        Assert.assertTrue(loginPage.state().isDisplayed());
+        Assert.assertTrue(loginPage.state().isDisplayed(), "Страница логина не открылась");
         LogUtils.logInfo("Открылась карточка \"1\".");
 
         LogUtils.logInfo("3. Принять cookies.");
         loginPage.cookieForm.acceptCookie();
-        Assert.assertTrue(!loginPage.cookieForm.state().isDisplayed());
+        Assert.assertFalse(loginPage.cookieForm.state().isDisplayed(), "Форма cookies не закрылась");
         LogUtils.logInfo("Форма закрылась.");
     }
 }

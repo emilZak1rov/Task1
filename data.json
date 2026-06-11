@@ -1,8 +1,5 @@
 {
   "inputDataTestModel": {
-    "password": "ABDCD1234abcde",
-    "domain": "mail",
-    "email": "ABCDemil",
     "dot": ".org",
     "interests": [
       "ponies",

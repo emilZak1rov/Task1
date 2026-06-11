@@ -8,9 +8,14 @@ import pageobjects.LoginPage;
 import pageobjects.MainPage;
 import pageobjects.PersonalPage;
 import utils.LogUtils;
+import utils.RandomString;
 import utils.WinDialogBox;
 
 import java.awt.*;
+import java.util.ArrayList;
+import java.util.List;
+
+import static utils.RandomString.*;
 
 public class InputDataTest extends BaseTest {
     @Test
@@ -19,18 +24,20 @@ public class InputDataTest extends BaseTest {
         LoginPage loginPage = new LoginPage();
         AvatarAndInterestsPage avatarAndInterestsPage = new AvatarAndInterestsPage();
         PersonalPage personalPage = new PersonalPage();
-        String password = ResourceProvider.getData().inputDataTestModel.password;
+
+        String email = generateLowerCaseString(5, 5);
+        String password = generate(createPasswordRules(email), 10, 11, 10);
         String dot = ResourceProvider.getData().inputDataTestModel.dot;
-        String domain = ResourceProvider.getData().inputDataTestModel.domain;
-        String email = ResourceProvider.getData().inputDataTestModel.email;
+        String domain = generateLowerCaseString(5, 5);
+
 
         LogUtils.logInfo("1. Перейти на домашнюю страницу.");
-        Assert.assertTrue(mainPage.state().isDisplayed());
+        Assert.assertTrue(mainPage.state().isDisplayed(), "Домашняя страница не открылась");
         LogUtils.logInfo("Открылась домашняя страница.");
 
         LogUtils.logInfo("2. Кликнуть по ссылке (в тексте \"Please click HERE to GO to the next page\") для перехода на следующую страницу.");
         mainPage.goNext();
-        Assert.assertTrue(loginPage.state().isDisplayed());
+        Assert.assertTrue(loginPage.state().isDisplayed(), "Страница логина не открылась");
         LogUtils.logInfo("Открылась карточка \"1\".");
 
         loginPage.inputPassword(password);
@@ -51,7 +58,7 @@ public class InputDataTest extends BaseTest {
         loginPage.clickNext();
         LogUtils.logInfo("3. Нажали кнопку Next");
 
-        Assert.assertTrue(avatarAndInterestsPage.state().isDisplayed());
+        Assert.assertTrue(avatarAndInterestsPage.state().isDisplayed(), "Страница аватара не открылась");
         LogUtils.logInfo("Открылась карточка \"2\".");
 
         avatarAndInterestsPage.unSelectAll();
@@ -66,7 +73,38 @@ public class InputDataTest extends BaseTest {
         avatarAndInterestsPage.clickNext();
         LogUtils.logInfo("4. Нажали кнопку Next");
 
-        Assert.assertTrue(personalPage.state().waitForDisplayed());
+        Assert.assertTrue(personalPage.state().waitForDisplayed(), "Страница personal не открылась");
         LogUtils.logInfo("Открылась карточка \"3\".");
+    }
+
+    private static List<RandomString.Rule> createPasswordRules(String email) {
+        ArrayList<RandomString.Rule> rules = new ArrayList<>();
+
+        rules.add(new RandomString.Rule(
+                s -> s.length() >= 10,
+                UPPERCASE + LOWERCASE + DIGITS
+        ));
+
+        rules.add(new RandomString.Rule(
+                s -> s.chars().anyMatch(Character::isUpperCase),
+                UPPERCASE
+        ));
+
+        rules.add(new RandomString.Rule(
+                s -> s.chars().anyMatch(Character::isDigit),
+                DIGITS
+        ));
+
+        if (email != null && !email.isEmpty()) {
+            String emailLetters = email.replaceAll("[^a-zA-Z]", "");
+            if (!emailLetters.isEmpty()) {
+                rules.add(new RandomString.Rule(
+                        s -> s.chars().anyMatch(ch -> emailLetters.indexOf(ch) >= 0),
+                        emailLetters
+                ));
+            }
+        }
+
+        return rules;
     }
 }
