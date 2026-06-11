@@ -11,12 +11,12 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 
 public class FileDataReader {
-    private static final Gson gson = new GsonBuilder().create();
+    private static final Gson GSON = new GsonBuilder().create();
 
     private FileDataReader() {
     }
 
-    public static <T> T readAndParse(String filePath, Class<T> classType) {
+    public static String readFile(String filePath) {
         if (filePath == null || filePath.trim().isEmpty()) {
             LogUtils.logError("ОШИБКА: Путь к файлу не может быть null или пустым");
             throw new IllegalArgumentException("ОШИБКА: Путь к файлу не может быть null или пустым");
@@ -24,18 +24,24 @@ public class FileDataReader {
         try {
             Path path = Paths.get(filePath);
             String jsonContent = Files.readString(path);
-            if (jsonContent == null || jsonContent.trim().isEmpty()) {
+            if (jsonContent.trim().isEmpty()) {
                 LogUtils.logError(String.format("ОШИБКА: Файл пуст: %s", filePath));
                 throw new IllegalStateException(String.format("ОШИБКА: Файл пуст: %s", filePath));
             }
-            var temp = gson.fromJson(jsonContent, classType);
-            return temp;
+            return jsonContent;
         } catch (IOException e) {
-            LogUtils.logError("ОШИБКА: Ошибка при чтении файла: " + filePath);
-            throw new RuntimeException("ОШИБКА: Ошибка при чтении файла: " + filePath);
+            LogUtils.logError(String.format("ОШИБКА: Ошибка при чтении файла: %s", filePath));
+            throw new RuntimeException(String.format("ОШИБКА: Ошибка при чтении файла: %s", filePath), e);
+        }
+    }
+
+    public static <T> T readAndParse(String filePath, Class<T> classType) {
+        String jsonContent = readFile(filePath);
+        try {
+            return GSON.fromJson(jsonContent, classType);
         } catch (JsonSyntaxException e) {
-            LogUtils.logError("ОШИБКА: Не удалось распарсить JSON в объект типа " + classType.getSimpleName());
-            throw new RuntimeException("ОШИБКА: Не удалось распарсить JSON в объект типа " + classType.getSimpleName());
+            LogUtils.logError(String.format("ОШИБКА: Не удалось распарсить JSON в объект типа %s", classType.getSimpleName()));
+            throw new RuntimeException(String.format("ОШИБКА: Не удалось распарсить JSON в объект типа %s", classType.getSimpleName()), e);
         }
     }
 }
