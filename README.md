@@ -24,8 +24,7 @@ Page Object Model, Selenium, TestNG, gson.
 1. Клонируйте репозиторий: https://github.com/tquality-education/e.zakirov.git
 2. Перейдите на ветку task1
 3. Установка зависимостей из файла pom.xml
-4. В файле data.json, изменить путь к файлу image.jpg на свой.
-5. Для запуска всей серии тестов, запустите файл testng.xml
+4. Для запуска всей серии тестов, запустите файл testng.xml
 
 ## Описание ключевых компонентов
 

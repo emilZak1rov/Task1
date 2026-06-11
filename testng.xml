@@ -3,7 +3,7 @@
 <suite name="All Test Suite">
     <test verbose="2" preserve-order="true" name="C:/Users/emilz/Documents/e.zakirov">
         <classes>
-            <class name="tests.InputDataTest">
+            <class name="tests.inputdatatest.InputDataTest">
                 <methods>
                     <include name="test"/>
                 </methods>
@@ -18,7 +18,7 @@
                     <include name="test"/>
                 </methods>
             </class>
-            <class name="tests.TimerTest">
+            <class name="tests.timertest.TimerTest">
                 <methods>
                     <include name="test"/>
                 </methods>

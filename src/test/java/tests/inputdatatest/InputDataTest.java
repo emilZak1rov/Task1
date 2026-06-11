@@ -1,25 +1,36 @@
-package tests;
+package tests.inputdatatest;
 
-import filereader.ResourceProvider;
+import filereader.FileDataReader;
 import org.testng.Assert;
+import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 import pageobjects.AvatarAndInterestsPage;
 import pageobjects.LoginPage;
 import pageobjects.MainPage;
 import pageobjects.PersonalPage;
+import tests.BaseTest;
 import utils.LogUtils;
 import utils.RandomString;
 import utils.WinDialogBox;
 
 import java.awt.*;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 
 import static utils.RandomString.*;
 
 public class InputDataTest extends BaseTest {
-    @Test
-    public void test() throws AWTException {
+    @DataProvider(name = "inputDataTestModel")
+    public Object[][] getTimerData() {
+        InputDataTestModel dataModel = FileDataReader.readAndParse("src/test/java/tests/inputdatatest/inputDataTest.json", InputDataTestModel.class);
+        return new Object[][]{
+                {dataModel}
+        };
+    }
+
+    @Test(dataProvider = "inputDataTestModel")
+    public void test(InputDataTestModel dataTestModel) throws AWTException {
         MainPage mainPage = new MainPage();
         LoginPage loginPage = new LoginPage();
         AvatarAndInterestsPage avatarAndInterestsPage = new AvatarAndInterestsPage();
@@ -27,8 +38,9 @@ public class InputDataTest extends BaseTest {
 
         String email = generateLowerCaseString(5, 5);
         String password = generate(createPasswordRules(email), 10, 11, 10);
-        String dot = ResourceProvider.getData().inputDataTestModel.dot;
+        String dot = dataTestModel.dot;
         String domain = generateLowerCaseString(5, 5);
+        String imagePath = Paths.get(dataTestModel.imagePath).toAbsolutePath().toString();
 
 
         LogUtils.logInfo("1. Перейти на домашнюю страницу.");
@@ -62,12 +74,12 @@ public class InputDataTest extends BaseTest {
         LogUtils.logInfo("Открылась карточка \"2\".");
 
         avatarAndInterestsPage.unSelectAll();
-        avatarAndInterestsPage.selectInterests(ResourceProvider.getData().inputDataTestModel.interests);
+        avatarAndInterestsPage.selectInterests(dataTestModel.interests);
         LogUtils.logInfo("4. Выбрали случайные интересы");
 
         avatarAndInterestsPage.clickUploadImage();
         avatarAndInterestsPage.waitForBrowserLostFocus();
-        WinDialogBox.input(ResourceProvider.getData().inputDataTestModel.image);
+        WinDialogBox.input(imagePath);
         LogUtils.logInfo("4. Загрузили Изображение");
 
         avatarAndInterestsPage.clickNext();
