@@ -1,9 +1,9 @@
 package filereader;
 
-import models.Test1;
-import models.Test4;
+import models.InputDataTest;
+import models.TimerTestModel;
 
 public class TestDataModel {
-    public Test1 test1;
-    public Test4 test4;
+    public InputDataTest inputDataTestModel;
+    public TimerTestModel timerTestModel;
 }

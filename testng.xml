@@ -3,22 +3,22 @@
 <suite name="All Test Suite">
     <test verbose="2" preserve-order="true" name="C:/Users/emilz/Documents/e.zakirov">
         <classes>
-            <class name="tests.Test1">
+            <class name="tests.InputDataTest">
                 <methods>
                     <include name="test"/>
                 </methods>
             </class>
-            <class name="tests.Test2">
+            <class name="tests.HelpFormTest">
                 <methods>
                     <include name="test"/>
                 </methods>
             </class>
-            <class name="tests.Test3">
+            <class name="tests.CookiesTest">
                 <methods>
                     <include name="test"/>
                 </methods>
             </class>
-            <class name="tests.Test4">
+            <class name="tests.TimerTest">
                 <methods>
                     <include name="test"/>
                 </methods>

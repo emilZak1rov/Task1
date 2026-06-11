@@ -2,7 +2,7 @@ package models;
 
 import java.util.List;
 
-public class Test1 {
+public class InputDataTest {
     public String password;
     public String domain;
     public String email;

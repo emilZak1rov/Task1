@@ -11,7 +11,7 @@ public class MainPage extends Form {
         super(By.className("start"), "MainForm");
     }
 
-    public void clickLink() {
+    public void goNext() {
         nextPage.click();
     }
 }

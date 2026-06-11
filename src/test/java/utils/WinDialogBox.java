@@ -5,6 +5,9 @@ import java.awt.datatransfer.StringSelection;
 import java.awt.event.KeyEvent;
 
 public class WinDialogBox {
+    private WinDialogBox() {
+    }
+
     public static void input(String filePath) throws AWTException {
         Robot robot = new Robot();
         StringSelection selection = new StringSelection(filePath);

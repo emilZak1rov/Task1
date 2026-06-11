@@ -1,18 +1,20 @@
 package tests;
 
+import filereader.ResourceProvider;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
-
-import static aquality.selenium.browser.AqualityServices.getBrowser;
+import utils.BrowserUtils;
 
 public abstract class BaseTest {
     @BeforeMethod
     public void setUp() {
-        getBrowser().maximize();
+        BrowserUtils.setBrowser();
+        BrowserUtils.openSite(ResourceProvider.getConfig().url);
+        BrowserUtils.waitForPageToLoad();
     }
 
     @AfterMethod
     public void tearDown() {
-        getBrowser().quit();
+        BrowserUtils.quit();
     }
 }

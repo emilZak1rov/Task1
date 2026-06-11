@@ -1,5 +1,5 @@
 package models;
 
-public class Test4 {
+public class TimerTestModel {
     public String expectedTime;
 }

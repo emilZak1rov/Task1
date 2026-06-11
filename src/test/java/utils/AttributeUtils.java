@@ -6,6 +6,9 @@ import java.util.Arrays;
 import java.util.List;
 
 public class AttributeUtils {
+    private AttributeUtils() {
+    }
+
     public static List<String> getClasses(IElement element) {
         return Arrays.asList(element.getAttribute("class").split(" "));
     }

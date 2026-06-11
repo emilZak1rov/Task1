@@ -1,5 +1,5 @@
 {
-  "test1": {
+  "inputDataTestModel": {
     "password": "ABDCD1234abcde",
     "domain": "mail",
     "email": "ABCDemil",
@@ -11,7 +11,7 @@
     ],
     "image": "C:\\Users\\emilz\\Documents\\e.zakirov\\image.jpg"
   },
-  "test4": {
+  "timerTestModel": {
     "expectedTime": "00:00"
   }
 }

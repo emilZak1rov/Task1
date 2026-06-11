@@ -21,8 +21,8 @@ public class HelpForm extends Form {
         sendToBottom.click();
     }
 
-    public void waitHelpClosed() {
-        AqualityServices.getConditionalWait().waitFor(() -> {
+    public Boolean waitHelpClosed() {
+        return AqualityServices.getConditionalWait().waitFor(() -> {
             int currentHeight = super.getFormLabel().getElement().getRect().getHeight();
             return currentHeight == HIDDEN_HEIGHT;
         });
