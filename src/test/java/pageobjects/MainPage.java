@@ -4,10 +4,10 @@ import aquality.selenium.elements.interfaces.ILink;
 import aquality.selenium.forms.Form;
 import org.openqa.selenium.By;
 
-public class MainForm extends Form {
+public class MainPage extends Form {
     private final ILink nextPage = getElementFactory().getLink(By.className("start__link"), "nextPageLink");
 
-    public MainForm() {
+    public MainPage() {
         super(By.className("start"), "MainForm");
     }
 
