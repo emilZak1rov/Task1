@@ -10,6 +10,7 @@ import pageobjects.LoginPage;
 import pageobjects.MainPage;
 import pageobjects.PersonalPage;
 import utils.LogUtils;
+import utils.WinDialogBox;
 
 import java.awt.*;
 
@@ -52,7 +53,9 @@ public class Test1 extends BaseTest {
         avatarAndInterestsPage.unSelectAll();
         avatarAndInterestsPage.selectInterests(ResourceProvider.getData().test1.interests);
         LogUtils.logInfo("4. Выбрали случайные интересы");
-        avatarAndInterestsPage.uploadImage(ResourceProvider.getData().test1.image);
+        avatarAndInterestsPage.clickUploadImage();
+        avatarAndInterestsPage.waitForBrowserLostFocus();
+        WinDialogBox.input(ResourceProvider.getData().test1.image);
         LogUtils.logInfo("4. Загрузили Изображение");
         avatarAndInterestsPage.clickNext();
         LogUtils.logInfo("4. Нажали кнопку Next");
